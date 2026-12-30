@@ -1,0 +1,10 @@
+id = "chess"
+name = "Ajedrez (+ Chess.com)"
+author = "Vasitos & AagneyJLenis"
+version = "1.0.0"
+description = "Desbloquea la pestaña de Ajedrez en Juegos (motor completo con enroque, al paso, promoción e IA) y avisos seguros de solo lectura cuando sea tu turno en partidas diarias de Chess.com + Puzzle Diario."
+min_app_version = "3.24.0"
+game_id = "chess"
+tags = ["games"]
+capabilities = ["bubbles", "particles"]
+activation_events = []

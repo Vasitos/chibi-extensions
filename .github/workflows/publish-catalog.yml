@@ -49,6 +49,23 @@ jobs:
             gh release upload catalog dist/* --clobber
           fi
 
+      - name: Upsert games tag release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          GAME_ASSETS=$(ls dist/chess.chibiext dist/minesweeper.chibiext dist/extensions.json 2>/dev/null || true)
+          if [ -n "${GAME_ASSETS}" ]; then
+            if ! gh release view games >/dev/null 2>&1; then
+              gh release create games \
+                --title "Chibi Extensions — Games" \
+                --notes "Optional downloadable game extensions (Chess + Chess.com Daily Turn Alerts, Minesweeper) for Chibi Companion." \
+                ${GAME_ASSETS}
+            else
+              gh release upload games ${GAME_ASSETS} --clobber
+            fi
+          fi
+
       - name: Optional versioned snapshot release
         if: ${{ github.event.inputs.release_tag != '' }}
         env:

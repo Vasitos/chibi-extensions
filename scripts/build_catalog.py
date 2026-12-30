@@ -191,9 +191,15 @@ def build_simple_zip(
             if p.is_file():
                 add_file(zf, p.relative_to(src_dir).as_posix(), p.read_bytes())
     pack_bytes = pack_path.read_bytes()
+    raw_tags = manifest.get("tags", [])
+    tags = [str(t) for t in raw_tags] if isinstance(raw_tags, list) else []
+    if kind == "game" and not tags:
+        tags = ["games"]
     return {
         "id": manifest.get("id", eid),
         "kind": kind,
+        "tags": tags,
+        "game_id": str(manifest.get("game_id", "")),
         "name": manifest.get("name", eid),
         "author": manifest.get("author", "Vasitos"),
         "version": str(manifest.get("version", "1.0.0")),
@@ -229,6 +235,7 @@ def main():
         ("themes", lambda d: build_simple_zip(d, "theme.toml", "theme", "chibitheme", out_dir, args.repo, args.tag)),
         ("sounds", lambda d: build_simple_zip(d, "soundpack.toml", "sound", "chibisound", out_dir, args.repo, args.tag)),
         ("plugins", lambda d: build_simple_zip(d, "extension.toml", "plugin", "chibiext", out_dir, args.repo, args.tag)),
+        ("games", lambda d: build_simple_zip(d, "extension.toml", "game", "chibiext", out_dir, args.repo, args.tag)),
     ]:
         base = ROOT / sub
         if not base.is_dir():

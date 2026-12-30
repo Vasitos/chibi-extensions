@@ -1,0 +1,10 @@
+id = "minesweeper"
+name = "Buscaminas"
+author = "Vasitos & AagneyJLenis"
+version = "1.0.0"
+description = "Desbloquea la pestaña de Buscaminas en Juegos: primer clic 3x3 siempre seguro, Principiante/Intermedio/Experto, chording, métrica 3BV, récords locales y pista lógica determinista."
+min_app_version = "3.24.0"
+game_id = "minesweeper"
+tags = ["games"]
+capabilities = ["bubbles", "particles"]
+activation_events = []
